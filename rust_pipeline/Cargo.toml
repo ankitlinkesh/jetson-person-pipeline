@@ -1,0 +1,16 @@
+[package]
+name = "vision_pipe"
+version = "0.1.0"
+edition = "2024"
+build = "build.rs"
+
+[features]
+# Enable on the Jetson: builds the C++ TensorRT shim and the `jetson_bench` binary.
+trt = []
+
+[[bin]]
+name = "jetson_bench"
+path = "src/bin/jetson_bench.rs"
+required-features = ["trt"]
+
+[dependencies]
